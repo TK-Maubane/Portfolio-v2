@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TK — Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">TK<span style="color:var(--muted)">.</span></div>
+  <div class="nav-links">
+    <a onclick="showPage('home')">work</a>
+    <a onclick="showPage('about')">about</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-eyebrow">// I solve puzzles with code! </div>
+    <h1>Building things<br>that <span>matter.</span></h1>
+    <p class="hero-desc">
+      I'm TK — a developer based in South Africa. I build web apps, mobile experiences, data tools, and the occasional fun experiment. Here's some of the work I'm proud of.
+    </p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="showPage('about')">A Bit Ka Nna</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('projects-anchor').scrollIntoView({behavior:'smooth'})">View projects ↓</button>
+    </div>
+  </div>
+
+  <hr class="divider" id="projects-anchor" />
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProjects('web', this)">Web dev</button>
+    <button class="filter-btn" onclick="filterProjects('data', this)">Data analytics</button>
+    <button class="filter-btn" onclick="filterProjects('scripting', this)">Scripting</button>
+    <button class="filter-btn" onclick="filterProjects('fun', this)">Fun</button>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">Projects</span>
+    <div class="section-line"></div>
+    <span class="section-count" id="project-count">4 projects</span>
+  </div>
+
+  <div class="projects-grid" id="projects-grid"></div>
+
+  <footer>
+    <span>TK — Software Developer</span>
+    <span>Johannesburg, South Africa</span>
+  </footer>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+  <div class="about-wrap">
+    <div class="about-eyebrow">// about me</div>
+    <div class="about-name">Hola, I'm TK.</div>
+    <div class="about-bio">
+      <p style="margin-bottom:1rem;">
+        I'm a software developer based in Johannesburg with a passion for building practical, well-crafted tools. 
+        I work across the full stack — from web and mobile apps to data pipelines and automation scripts.
+      </p>
+      <p style="margin-bottom:1rem;">
+        By day I work in tech; by night I'm usually deep in a side project. 
+        I care about clean code, thoughtful UX, and solving real problems. 
+      </p>
+      <p>
+        I believe software to be a very powerful problem-solving tool! 
+      </p>
+    </div>
+
+    <div class="section-header" style="padding:0 0 1.2rem;">
+      <span class="section-title">Get in touch</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-contacts">
+      <div class="contact-item">
+        <div class="contact-type">Email</div>
+        <div class="contact-val"> tk.maubane@gmail.com </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-type">GitHub</div>
+        <div class="contact-val"><a style="color: #d4ff80;" href=" https://github.com/TK-Maubane">Github</a>
+         </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-type">LinkedIn</div>
+        <div class="contact-val">
+          <a style="color: #d4ff80;" href="https://www.linkedin.com/in/tk-maubane-63478a150/">LinkedIn</a>
+         </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-type">Location</div>
+        <div class="contact-val">Johannesburg, ZA</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="padding:0 0 1.2rem; margin-top:2rem;">
+      <span class="section-title">Tools I use</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-chip">Flutter</div>
+      <div class="skill-chip">Dart</div>
+      <div class="skill-chip">Python</div>
+      <div class="skill-chip">FastAPI</div>
+      <div class="skill-chip">Flask</div>
+      <div class="skill-chip">Django</div>
+      <div class="skill-chip">JavaScript</div>
+      <div class="skill-chip">SQL</div>
+      <div class="skill-chip">React</div>
+      <div class="skill-chip">Git</div>
+      <div class="skill-chip">Docker</div>
+      <div class="skill-chip">Linux</div>
+    </div>
+  </div>
+  <footer>
+    <span>TK — Software Developer</span>
+    <span onclick="showPage('home')" style="cursor:pointer;text-decoration:underline;text-underline-offset:3px;">← Back to work</span>
+  </footer>
+</div>
+
+<!-- DETAIL PAGE -->
+<div class="page" id="page-detail">
+  <div id="detail-content"></div>
+</div>
+
+<script src="projects_list.js">
+  // ============================================================
+// PROJECTS DATA — edit this array to customise your portfolio
+// ============================================================
+
+</script> 
+
+<script>
+
+
+function getCategoryClass(cat) {
+  if (cat === 'data') return 'data';
+  if (cat === 'scripting') return 'scripting';
+  if (cat === 'fun') return 'fun';
+  return '';
+}
+
+function renderCards(projects) {
+  const grid = document.getElementById('projects-grid');
+  grid.innerHTML = projects.map(p => {
+    const cc = getCategoryClass(p.category);
+    const imgContent = p.screenshots && p.screenshots.length > 0
+      ? `<img src="${p.icon}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />`
+      : `<div class="card-img-inner"><div class="card-img-icon">${p.icon}</div></div>`;
+    return `
+    <div class="project-card" onclick="showDetail('${p.id}')">
+      <span class="card-arrow">↗</span>
+      <div class="card-category ${cc}">${p.categoryLabel}</div>
+      <div class="card-img" >
+        <div class="card-img-inner"><div class="card-img-icon">${p.icon}</div></div>
+      </div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-summary">${p.summary}</div>
+      <div class="card-tags">
+        ${p.tags.map(t => `<span class="tag ${cc}">${t}</span>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('project-count').textContent = `${projects.length} project${projects.length !== 1 ? 's' : ''}`;
+}
+
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === cat);
+  renderCards(filtered);
+}
+
+function getLiveBtnLabel(p) {
+  const allTags = [...(p.tags || []), ...(p.tools || [])].map(t => t.toLowerCase());
+  
+  if (allTags.some(t => t.includes('kaggle')))   return 'View on Kaggle';
+  if (allTags.some(t => t.includes('streamlit'))) return 'View on Streamlit';
+  if (allTags.some(t => t.includes('vercel')))    return 'View on Vercel';
+  if (allTags.some(t => t.includes('heroku')))    return 'View on Heroku';
+  
+  return ''; // fallback
+}
+
+function showDetail(id) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  const cc = getCategoryClass(p.category);
+const liveBtn = p.liveLink
+  ? `<a class='detail-link primary' href='${p.liveLink}' target='_blank'>${getLiveBtnLabel(p)}</a>`
+  : '';
+
+const ghBtn = p.githubLink 
+  ? `<a class='detail-link' href='${p.githubLink}' target='_blank'>GitHub</a>` 
+  : '';
+
+const links = (liveBtn || ghBtn) 
+  ? `<div class='detail-links'>${liveBtn}${ghBtn}</div>` 
+  : '';
+
+const screenshotHtml = (p.screenshots && p.screenshots.length > 0)
+? p.screenshots.map(s =>
+  `<div class="screenshot" style="background:none;border:none;">
+    <img src='${s.src}' alt='${s.caption || p.title}' style='width:100%;height:100%;object-fit:cover;border-radius:6px;'>
+  </div>`
+).join('')
+: `<div class='screenshot'>
+    <div class='screenshot-icon'>${p.icon}</div>
+    <span>Screenshot / preview 1</span>
+  </div>
+  <div class='screenshot'>
+    <div class='screenshot-icon'>${p.icon}</div>
+    <span>Screenshot / preview 2</span>
+  </div>`;
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-back" onclick="showPage('home')">← Back to all projects</div>
+    <div class="detail-hero">
+      <div class="detail-cat ${cc}">${p.categoryLabel}</div>
+      <div class="detail-title">${p.title}</div>
+      <div class="detail-summary">${p.summary}</div>
+      ${links}
+    </div>
+    <div class="screenshots">${screenshotHtml}</div>
+    <div class="detail-body">
+      <div class="detail-main">
+        <div class="detail-section">
+          <div class="detail-section-title">The reason</div>
+          <p>${p.reason}</p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">Problems solved</div>
+          <ul>${p.problems.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">What I learnt</div>
+          <ul>${p.learnings.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div class="sidebar-block">
+          <div class="sidebar-label">Tools used</div>
+          <div class="tools-list">${p.tools.map(t => `<span class="tool-pill">${t}</span>`).join('')}</div>
+        </div>
+        <div class="sidebar-block">
+          <div class="sidebar-label">Project info</div>
+          <div class="stat-row"><span class="stat-label">Status</span><span class="stat-value">${p.status}</span></div>
+          <div class="stat-row"><span class="stat-label">Type</span><span class="stat-value">${p.type}</span></div>
+          <div class="stat-row"><span class="stat-label">Category</span><span class="stat-value">${p.categoryLabel}</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+  showPage('detail');
+  window.scrollTo(0, 0);
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+renderCards(PROJECTS);
+</script>
+</body>
+</html>
